@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+const EASE_OUT: [number, number, number, number] = [0, 0, 0.2, 1];
 
 // Approximate SVG positions within a simplified US silhouette (600x380 viewBox)
 const LOCATIONS = [
@@ -58,41 +61,41 @@ export default function DistributionMap() {
           >
             Our Reach
           </p>
-          <h2
+          <motion.h2
             className="font-display text-text-primary"
             style={{
               fontSize: "clamp(2rem, 4vw, 3.2rem)",
               fontWeight: 300,
               letterSpacing: "-0.01em",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.7s ease, transform 0.7s ease",
             }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.65, ease: EASE_OUT }}
           >
             From the Rockies to the Coast
-          </h2>
-          <p
+          </motion.h2>
+          <motion.p
             className="font-body text-text-muted mt-4 max-w-xl mx-auto"
-            style={{
-              lineHeight: 1.7,
-              opacity: visible ? 1 : 0,
-              transition: "opacity 0.7s ease 0.2s",
-            }}
+            style={{ lineHeight: 1.7 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, delay: 0.2 }}
           >
             Star Mountain ships fresh-roasted coffee from Salt Lake City across the
             Mountain West and into the Northeast.
-          </p>
+          </motion.p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
           {/* Map */}
-          <div
+          <motion.div
             className="lg:col-span-2"
-            style={{
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(30px)",
-              transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
-            }}
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.75, delay: 0.1, ease: EASE_OUT }}
           >
             <svg
               viewBox="0 0 620 380"
@@ -194,16 +197,15 @@ export default function DistributionMap() {
                 </g>
               ))}
             </svg>
-          </div>
+          </motion.div>
 
           {/* Location list */}
-          <div
+          <motion.div
             className="space-y-6"
-            style={{
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateX(0)" : "translateX(30px)",
-              transition: "opacity 0.8s ease 0.4s, transform 0.8s ease 0.4s",
-            }}
+            initial={{ opacity: 0, x: 28 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.75, delay: 0.2, ease: EASE_OUT }}
           >
             <h3
               className="font-display text-text-primary mb-8"
@@ -253,7 +255,7 @@ export default function DistributionMap() {
               &ldquo;Wherever great coffee is appreciated,
               we find a way to get there.&rdquo;
             </p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

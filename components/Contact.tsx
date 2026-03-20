@@ -1,22 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { motion } from "framer-motion";
+
+const EASE_OUT: [number, number, number, number] = [0, 0, 0.2, 1];
 
 export default function Contact() {
-  const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.15 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -26,7 +16,6 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      ref={ref}
       className="relative py-28 px-6 overflow-hidden"
       style={{ background: "var(--bg-section)" }}
     >
@@ -47,14 +36,16 @@ export default function Contact() {
 
       <div className="relative z-10 max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
+        <motion.div
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7, ease: EASE_OUT }}
+        >
           <p
             className="text-accent-amber font-body text-xs tracking-[0.3em] uppercase mb-4"
-            style={{
-              letterSpacing: "0.3em",
-              opacity: visible ? 1 : 0,
-              transition: "opacity 0.6s ease",
-            }}
+            style={{ letterSpacing: "0.3em" }}
           >
             Ready to Order?
           </p>
@@ -65,9 +56,6 @@ export default function Contact() {
               fontWeight: 300,
               letterSpacing: "-0.02em",
               lineHeight: 1.05,
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(20px)",
-              transition: "opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s",
             }}
           >
             Let&apos;s Talk{" "}
@@ -75,26 +63,18 @@ export default function Contact() {
               Coffee
             </span>
           </h2>
-          <p
-            className="font-body text-text-muted max-w-lg mx-auto"
-            style={{
-              lineHeight: 1.7,
-              opacity: visible ? 1 : 0,
-              transition: "opacity 0.7s ease 0.2s",
-            }}
-          >
+          <p className="font-body text-text-muted max-w-lg mx-auto" style={{ lineHeight: 1.7 }}>
             Whether you&apos;re a café owner, office manager, or just someone who takes
             their morning cup seriously — we&apos;d love to hear from you.
           </p>
-        </div>
+        </motion.div>
 
-        <div
+        <motion.div
           className="grid grid-cols-1 lg:grid-cols-2 gap-16"
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : "translateY(30px)",
-            transition: "opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s",
-          }}
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.75, delay: 0.15, ease: EASE_OUT }}
         >
           {/* Contact details */}
           <div className="space-y-8">
@@ -277,7 +257,7 @@ export default function Contact() {
               </form>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
