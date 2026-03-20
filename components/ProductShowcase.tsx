@@ -1,6 +1,9 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
+import { motion } from "framer-motion";
+
+const EASE_OUT: [number, number, number, number] = [0, 0, 0.2, 1];
 
 const PRODUCTS = [
   {
@@ -81,19 +84,7 @@ function BeanDecor({ beans }: { beans: typeof PRODUCTS[0]["beans"] }) {
 export default function ProductShowcase() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.1 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
 
   const scroll = (dir: "left" | "right") => {
     if (!scrollRef.current) return;
@@ -114,7 +105,12 @@ export default function ProductShowcase() {
       {/* Header */}
       <div className="px-6 max-w-6xl mx-auto mb-12">
         <div className="flex items-end justify-between">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.65, ease: EASE_OUT }}
+          >
             <p
               className="text-accent-amber font-body text-xs tracking-[0.3em] uppercase mb-4"
               style={{ letterSpacing: "0.3em" }}
@@ -127,17 +123,20 @@ export default function ProductShowcase() {
                 fontSize: "clamp(2rem, 4vw, 3.2rem)",
                 fontWeight: 300,
                 letterSpacing: "-0.01em",
-                opacity: visible ? 1 : 0,
-                transform: visible ? "translateY(0)" : "translateY(20px)",
-                transition: "opacity 0.7s ease, transform 0.7s ease",
               }}
             >
               The Lineup
             </h2>
-          </div>
+          </motion.div>
 
           {/* Nav arrows */}
-          <div className="flex gap-3 pb-1">
+          <motion.div
+            className="flex gap-3 pb-1"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
             {["left", "right"].map((dir) => (
               <button
                 key={dir}
@@ -152,7 +151,7 @@ export default function ProductShowcase() {
                 {dir === "left" ? "←" : "→"}
               </button>
             ))}
-          </div>
+          </motion.div>
         </div>
       </div>
 
@@ -168,7 +167,7 @@ export default function ProductShowcase() {
         }}
       >
         {PRODUCTS.map((product, i) => (
-          <div
+          <motion.div
             key={product.id}
             className="relative flex-shrink-0 p-8 flex flex-col justify-between overflow-hidden"
             style={{
@@ -177,10 +176,12 @@ export default function ProductShowcase() {
               background: "var(--bg-card)",
               border: "1px solid var(--border-warm)",
               scrollSnapAlign: "start",
-              opacity: visible ? 1 : 0,
-              transform: visible ? "translateY(0)" : "translateY(30px)",
-              transition: `opacity 0.7s ease ${i * 0.1 + 0.2}s, transform 0.7s ease ${i * 0.1 + 0.2}s`,
             }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.65, delay: i * 0.08, ease: EASE_OUT }}
+            whileHover={{ y: -4 }}
           >
             {/* Decorative beans */}
             <BeanDecor beans={product.beans} />
@@ -245,7 +246,7 @@ export default function ProductShowcase() {
                 Inquire →
               </a>
             </div>
-          </div>
+          </motion.div>
         ))}
 
         {/* Trailing spacer */}
